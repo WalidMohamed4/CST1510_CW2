@@ -1,6 +1,8 @@
 # CST11510-CourseWork-2
 This is a Streamlit web application built around the public repositories of the `python` GitHub organisation. It downloads the data, keeps it in a SQLite database, and lets registered users log in to search and sort it.
 
+**Live app:** https://cst1510cw2-3lwiy9ptx7jpvaqsdh76xi.streamlit.app/
+
 I made it for CST1510 (Programming for Data Communication and Networks) over Weeks 8 to 12.
 
 # Features
