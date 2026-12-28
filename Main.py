@@ -5,6 +5,9 @@ Run it:  streamlit run main.py
 """
 
 import streamlit as st
+from pathlib import Path
+
+import pandas as pd
 
 from app_model.db import connect_database
 from app_model.schema import create_user_table
@@ -16,6 +19,11 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+has_records = conn.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='records'"
+).fetchone()
+if not has_records:
+    pd.read_csv(Path("DATA") / "raw.csv").to_sql("records", conn, if_exists="replace", index=False)
 
 st.title("CST1510 Data App")
 
