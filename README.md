@@ -25,7 +25,7 @@ I made it for CST1510 (Programming for Data Communication and Networks) over Wee
 
 2. Install the required packages:
 
-   python3 -m pip install requests pandas bcrypt streamlit
+   python3 -m pip install -r requirements.txt
 
 # How to run
 
