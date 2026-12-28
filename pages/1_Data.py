@@ -28,8 +28,9 @@ if search_text:
     df = search_records(conn, search_column, search_text)
 
 low, high = float(df["stars"].min()), float(df["stars"].max())
-chosen = st.slider("stars range", low, high, (low, high))
-df = df[df["stars"].between(*chosen)]
+if low < high:
+    chosen = st.slider("stars range", low, high, (low, high))
+    df = df[df["stars"].between(*chosen)]
 
 # sort
 sort_column = st.selectbox("Sort by", df.columns)
